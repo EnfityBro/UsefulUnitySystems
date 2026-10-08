@@ -1,3 +1,4 @@
+//using Cysharp.Threading.Tasks;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -5,9 +6,14 @@ namespace Enfity.UsefulUnitySystems
 {
     public class ObjectPool<T> where T : Component
     {
+        /// <summary>
+        /// The number of inactive objects ready to use.
+        /// </summary>
+        public int AvailableCount => pool.Count;
+
         private readonly T prefab;
         private readonly Transform parent;
-        private readonly Queue<T> pool = new Queue<T>();
+        private readonly Queue<T> pool;
 
         private readonly int initialSize;
 
@@ -16,15 +22,7 @@ namespace Enfity.UsefulUnitySystems
             this.prefab = prefab;
             this.parent = parent;
             this.initialSize = initialSize;
-
-            Prepare();
-        }
-
-        public ObjectPool(T prefab, Transform parent, int initialSize = 8)
-        {
-            this.prefab = prefab;
-            this.parent = parent;
-            this.initialSize = initialSize;
+            pool = new Queue<T>();
 
             Prepare();
         }
@@ -61,6 +59,16 @@ namespace Enfity.UsefulUnitySystems
             }
         }
 
+        /*
+        /// <summary>
+        /// Returns the specified object to the object pool after delay.
+        /// </summary>
+        public void Return(T obj, float delay)
+        {
+            ReturnAfterDelay(obj, delay).Forget();
+        }
+        */
+
         /// <summary>
         /// Clears the object pool.
         /// </summary>
@@ -84,6 +92,14 @@ namespace Enfity.UsefulUnitySystems
                 pool.Enqueue(obj);
             }
         }
+
+        /*
+        private async UniTask ReturnAfterDelay(T obj, float delay)
+        {
+            await UniTask.WaitForSeconds(delay);
+            Return(obj);
+        }
+        */
     }
 }
 
@@ -93,5 +109,6 @@ namespace Enfity.UsefulUnitySystems
 
 How to use:
 1. Just copy this script into your project and call necessary methods.
+2. If you have the UniTask in your project, you can uncomment the Return(T obj, float delay) and ReturnAfterDelay methods.
 
 */
