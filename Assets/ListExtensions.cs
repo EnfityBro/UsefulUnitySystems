@@ -22,6 +22,17 @@ namespace Enfity.UsefulUnitySystems
                 list[j] = temp;
             }
         }
+
+        /// <summary>
+        /// Returns true if the array is null or has zero length, otherwise returns false.
+        /// </summary>
+        public static bool IsNullOrEmpty<T>(this IList<T> list)
+        {
+            if ((list == null) || (list.Count == 0))
+                return true;
+
+            return false;
+        }
     }
 }
 
