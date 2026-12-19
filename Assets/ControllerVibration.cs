@@ -5,6 +5,12 @@ using UnityEngine.XR;
 
 namespace Enfity.UsefulUnitySystems
 {
+    /// <summary>
+    /// This script allows to use the VR controller vibration in the game.
+    /// </summary>
+    /// <remarks>
+    /// Requires XR Interaction Toolkit package.
+    /// </remarks>
     public static class ControllerVibration
     {
         private static InputDevice leftController;
@@ -15,6 +21,9 @@ namespace Enfity.UsefulUnitySystems
             InitializeControllers();
         }
 
+        /// <summary>
+        /// Enumeration of VR controllers.
+        /// </summary>
         [Flags]
         public enum ControllersInfo
         {
@@ -32,11 +41,11 @@ namespace Enfity.UsefulUnitySystems
         /// </remarks>
         public static void InitializeControllers()
         {
-            // lists with all connected devices
+            // Lists with all connected devices
             List<InputDevice> leftControllers = new List<InputDevice>();
             List<InputDevice> rightControllers = new List<InputDevice>();
 
-            // put all left/right controllers in the left/right Controllers list
+            // Put all left/right controllers in the left/right controllers list
             InputDevices.GetDevicesWithCharacteristics(InputDeviceCharacteristics.Left | InputDeviceCharacteristics.Controller, leftControllers);
             InputDevices.GetDevicesWithCharacteristics(InputDeviceCharacteristics.Right | InputDeviceCharacteristics.Controller, rightControllers);
 
@@ -68,10 +77,6 @@ namespace Enfity.UsefulUnitySystems
 /*
 
 How to use:
-1. Just copy this script into your project and call necessary methods.
-
-
-Comment:
-- This script has been tested on Oculus Quest 2 and Meta Quest 3 VR controllers.
+1. Just call necessary methods.
 
 */
