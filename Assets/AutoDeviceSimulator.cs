@@ -2,20 +2,27 @@ using UnityEngine;
 
 namespace Enfity.UsefulUnitySystems
 {
+    /// <summary>
+    /// This script automatically creates a XR Device Simulator object<br/>
+    /// on the game scene only in Unity editor mode.
+    /// </summary>
+    /// <remarks>
+    /// Requires XR Interaction Toolkit package with installed XR Device Simulator.
+    /// </remarks>
     public class AutoDeviceSimulator : MonoBehaviour
     {
         #if UNITY_EDITOR
-            [SerializeField] private GameObject deviceSimulator;
-            private static bool isInitialized;
+        [SerializeField] private GameObject deviceSimulator;
+        private static bool isInitialized;
 
-            private void Awake()
+        private void Awake()
+        {
+            if (!isInitialized)
             {
-                if (!isInitialized)
-                {
-                    isInitialized = true;
-                    DontDestroyOnLoad(Instantiate(deviceSimulator));
-                }
+                isInitialized = true;
+                DontDestroyOnLoad(Instantiate(deviceSimulator));
             }
+        }
         #endif
     }
 }
@@ -25,14 +32,7 @@ namespace Enfity.UsefulUnitySystems
 /*
 
 How to use:
-1. Copy this script into your project.
-2. Attach this script to any game object.
-3. In the 'deviceSimulator' field in the Inspector window, assign the 'XR Device Simulator' prefab from 'Samples/XR Interaction Toolkit/_YOUR_VERSION_/XR Device Simulator/' folder.
-
-
-Comment:
-- To use this script, check if the XR Interaction Toolkit with XR Device Simulator is installed in your project.
-- This script automatically creates a XR Device Simulator object on your game scene only in Unity editor mode.
-- This script designed for AR/MR/VR games.
+1. Attach this script to any game object.
+2. In the 'deviceSimulator' field in the Inspector window, assign the 'XR Device Simulator' prefab from 'Samples/XR Interaction Toolkit/YOUR_VERSION/XR Device Simulator/' folder.
 
 */
