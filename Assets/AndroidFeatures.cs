@@ -2,8 +2,14 @@ using UnityEngine;
 
 namespace Enfity.UsefulUnitySystems
 {
+    /// <summary>
+    /// Class with methods that use useful Android features.
+    /// </summary>
     public static class AndroidFeatures
     {
+        /// <summary>
+        /// Enumeration with types of toast message lengths.
+        /// </summary>
         public enum ToastLength
         {
             Short,
@@ -41,10 +47,6 @@ namespace Enfity.UsefulUnitySystems
 /*
 
 How to use:
-1. Just copy this script into your project and call necessary methods.
-
-
-Comment:
-- Your project must be on the Android platform.
+1. Just call necessary methods.
 
 */
