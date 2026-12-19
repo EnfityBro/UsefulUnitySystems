@@ -35,23 +35,23 @@ namespace Enfity.UsefulUnitySystems
 
         private void Update()
         {
-            if (target != null)
+            if (target == null)
+                return;
+
+            Vector3 centerOfScreen = arCamera.ViewportToScreenPoint(new Vector3(0.5f, 0.5f, 0));
+            raycastManager.Raycast(centerOfScreen, resultsOfHits, TrackableType.PlaneWithinBounds);
+
+            try
             {
-                Vector3 centerOfScreen = arCamera.ViewportToScreenPoint(new Vector3(0.5f, 0.5f, 0));
-                raycastManager.Raycast(centerOfScreen, resultsOfHits, TrackableType.PlaneWithinBounds);
+                ARRaycastHit? hit = resultsOfHits[0];
+                currentPlane = planeManager.GetPlane(hit.Value.trackableId);
 
-                try
-                {
-                    ARRaycastHit? hit = resultsOfHits[0];
-                    currentPlane = planeManager.GetPlane(hit.Value.trackableId);
-
-                    target.transform.position = hit.Value.pose.position;
-                    target.transform.rotation = Quaternion.Euler(0, arCamera.transform.rotation.eulerAngles.y, 0);
-                }
-                catch (System.Exception) { }
-
-                target.SetActive(currentPlane != null);
+                target.transform.position = hit.Value.pose.position;
+                target.transform.rotation = Quaternion.Euler(0, arCamera.transform.rotation.eulerAngles.y, 0);
             }
+            catch (System.Exception) { }
+
+            target.SetActive(currentPlane != null);
         }
     }
 }
