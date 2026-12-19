@@ -3,6 +3,9 @@ using System.Collections.Generic;
 
 namespace Enfity.UsefulUnitySystems
 {
+    /// <summary>
+    /// This class provides extension methods for lists.
+    /// </summary>
     public static class ListExtensions
     {
         /// <summary>
@@ -28,10 +31,7 @@ namespace Enfity.UsefulUnitySystems
         /// </summary>
         public static bool IsNullOrEmpty<T>(this IList<T> list)
         {
-            if ((list == null) || (list.Count == 0))
-                return true;
-
-            return false;
+            return (list == null) || (list.Count == 0);
         }
     }
 }
@@ -41,6 +41,6 @@ namespace Enfity.UsefulUnitySystems
 /*
 
 How to use:
-1. Just copy this script into your project and call necessary methods.
+1. Just call necessary methods as extensions.
 
 */
