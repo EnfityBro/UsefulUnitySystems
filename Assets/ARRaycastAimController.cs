@@ -5,9 +5,18 @@ using UnityEngine.XR.ARSubsystems;
 
 namespace Enfity.UsefulUnitySystems
 {
+    /// <summary>
+    /// This script allows to control the game object attached<br/>
+    /// to the scanned plane by the movements of the device.
+    /// </summary>
+    /// <remarks>
+    /// This script designed for AR games only.<br/>
+    /// Requires AR Foundation, Google ARCore XR Plugin,<br/>
+    /// OpenXR Plugin and XR Interaction Toolkit packages.
+    /// </remarks>
     public class ARRaycastAimController : MonoBehaviour
     {
-        [Header("Settings")]
+        [Header("References")]
         [SerializeField] private GameObject target;
 
         [Header("Components")]
@@ -52,19 +61,12 @@ namespace Enfity.UsefulUnitySystems
 /*
 
 How to use:
-1. Copy this script into your project.
-2. Attach this script to any game object (or empty game object).
-3. In the 'target' field in the Inspector window, assign the target game object (aim).
-4. In the 'arCamera' field in the Inspector window, assign the camera which uses AR.
-5. In the 'raycastManager' field in the Inspector window, assign the active ARRaycastManager component on the scene
+1. Attach this script to any game object (or empty game object).
+2. In the 'target' field in the Inspector window, assign the target game object (aim).
+3. In the 'arCamera' field in the Inspector window, assign the camera which uses AR.
+4. In the 'raycastManager' field in the Inspector window, assign the active ARRaycastManager component on the scene
    (it usually located at the 'XR Origin (Mobile AR)' game object).
-6. In the 'planeManager' field in the Inspector window, assign the active ARPlaneManager component on the scene
+5. In the 'planeManager' field in the Inspector window, assign the active ARPlaneManager component on the scene
    (it usually located at the 'XR Origin (Mobile AR)' game object).
-
-
-Comment:
-- This script allows you to control the game object attached to the scanned plane through the movements of the device.
-- To use this script, check if AR Foundation, Google ARCore XR Plugin, OpenXR Plugin and XR Interaction Toolkit packages are installed in your project.
-- This script designed for AR games only.
 
 */
