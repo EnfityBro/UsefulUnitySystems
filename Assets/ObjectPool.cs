@@ -4,6 +4,12 @@ using UnityEngine;
 
 namespace Enfity.UsefulUnitySystems
 {
+    /// <summary>
+    /// Class for managing an objects pool.
+    /// </summary>
+    /// <remarks>
+    /// Supports working with component classes only.
+    /// </remarks>
     public class ObjectPool<T> where T : Component
     {
         /// <summary>
@@ -108,7 +114,7 @@ namespace Enfity.UsefulUnitySystems
 /*
 
 How to use:
-1. Just copy this script into your project and call necessary methods.
+1. Just create an instance and call necessary methods.
 2. If you have the UniTask in your project, you can uncomment the Return(T obj, float delay) and ReturnAfterDelay methods.
 
 */
