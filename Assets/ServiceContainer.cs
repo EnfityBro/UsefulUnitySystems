@@ -58,6 +58,14 @@ namespace Enfity.UsefulUnitySystems
 
             services.Remove(typeof(T));
         }
+
+        /// <summary>
+        /// Unregisters all registered services and clears the container.
+        /// </summary>
+        public void UnregisterAll()
+        {
+            services.Clear();
+        }
     }
 }
 
