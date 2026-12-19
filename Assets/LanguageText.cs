@@ -4,12 +4,17 @@ using TMPro;
 
 namespace Enfity.UsefulUnitySystems
 {
+    /// <summary>
+    /// This script allows to create a simple text translation system for other languages.
+    /// </summary>
     [RequireComponent(typeof(TextMeshProUGUI))]
     public class LanguageText : MonoBehaviour
     {
         [SerializeField] private string[] textArray;
         private TextMeshProUGUI textField;
+
         private const int defaultLanguageIndex = 0;
+        private const string languageKey = "LanguageIndex";
 
         private static event Action<int> OnLanguageChanged;
 
@@ -20,15 +25,11 @@ namespace Enfity.UsefulUnitySystems
 
         private void OnEnable()
         {
+            // Subscribe on OnLanguageChanged action for
+            // automatic update all existing instances
             OnLanguageChanged += UpdateLanguageText;
-        }
 
-        private void Start()
-        {
-            if (!PlayerPrefs.HasKey("LanguageIndex"))
-                PlayerPrefs.SetInt("LanguageIndex", defaultLanguageIndex);
-
-            UpdateLanguageText(PlayerPrefs.GetInt("LanguageIndex"));
+            UpdateLanguageText(GetCurrentLanguage());
         }
 
         private void OnDisable()
@@ -41,21 +42,30 @@ namespace Enfity.UsefulUnitySystems
         /// </summary>
         public static void SetLanguage(int languageIndex)
         {
-            PlayerPrefs.SetInt("LanguageIndex", languageIndex);
+            PlayerPrefs.SetInt(languageKey, languageIndex);
             OnLanguageChanged?.Invoke(languageIndex);
+        }
+
+        private static int GetCurrentLanguage()
+        {
+            return PlayerPrefs.GetInt(languageKey, defaultLanguageIndex);
         }
 
         private void UpdateLanguageText(int languageIndex)
         {
-            if (textArray.Length == 0)
+            if ((textArray == null) || (textArray.Length == 0))
             {
-                Debug.LogError($"The '{nameof(textArray)}' field is an empty array in the {gameObject.name} text. " +
-                    $"The language won't be changed on this text.");
+                Debug.LogError($"'{nameof(textArray)}' is empty on {gameObject.name}. Language won't be applied.");
                 return;
             }
 
-            if (languageIndex < textArray.Length)
-                textField.text = textArray[languageIndex];
+            if ((languageIndex < 0) || (languageIndex >= textArray.Length))
+            {
+                Debug.LogError($"Language index {languageIndex} is out of range for {gameObject.name}. Language won't be applied.");
+                return;
+            }
+
+            textField.text = textArray[languageIndex];
         }
     }
 }
@@ -65,19 +75,9 @@ namespace Enfity.UsefulUnitySystems
 /*
 
 How to use:
-1. Copy this script into your project.
-2. Attach this script to TextMeshPro game object.
-3. Add text elements to the "textArray" field in the Inspector window.
+1. Attach this script to TextMeshPro game object.
+2. Add text elements to the "textArray" field in the Inspector window.
    (These elements are translations of the source text into other languages)
-4. When the player changes the language (for example, by clicking on a button in a menu), just call the SetLanguage() method.
-
-
-Documentation:
-- The 'textArray' field contains text translations into other languages.
-
-
-Comment:
-- Instead of PlayerPrefs you can use another save/load system (see also InternalParams: https://github.com/EnfityBro/InternalParams).
-- Instead of this class you can use more professional Localization package from Unity.
+3. When the player changes the language (for example, by clicking on a button in a menu), just call the SetLanguage() method.
 
 */
