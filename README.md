@@ -17,8 +17,6 @@
 
 - **Converter** - useful methods for converting different values.
 
-- **Following** - with this script, you can make one game object repeat the position and rotation of another game object.
-
 - **GraphicRaycasterWithLock** - using this script instead of the standard GraphicRaycaster component on World Space type Canvases allows you to disable unnecessary mouse processing if it's disabled in the game. This is especially useful in VR games, where interaction takes place through the rays of the controllers.
 
 - **LanguageText** - this script allows you to create a simple text translation system for other languages in your game.
@@ -27,13 +25,9 @@
 
 - **ObjectPool** - a class for managing an objects pool. Supports working with component classes only.
 
-- **ObjectsConcealer** - contains the **SetRenderingForGameObjectsByLayerIndex** which sets the rendering ability of a game object with a specified layer index.
-
 - **RandomValue** - containes TryGetUnique method which tries to minimize duplication of a random int value from the range [minValue, maxValue).
 
 - **ServiceContainer** - the service container that provides access to work with game services. Addition to the DI architecture of the project.
-
-- **SliderSoundSystem** - this system allows you to control the volume of each type of game sounds. Each type of game sound can contain multiple AudioSources.
 
 - **SmoothMovementWithRotation** - this script allows you to create a flying game object from one point to another (the original game object also performs a smooth rotation to the target point).
 
@@ -44,14 +38,6 @@
 
 ## Examples list
 - **FPSCount** - a FPS counter.
-
-- **ForUI** - useful methods for game's UI.
-
-- **NearestPointOfHit** - this is how to track the contact point when one object hits another object.
-
-- **SimpleShooting** - this is the code for a simple physical shooting system for your game.
-
-- **XRGrabInteractableExtra** - use this script instead of the original "XR Grab Interactable" component to control the "grab/drop" and "HoverEnter/HoverExit" processes (for VR games).
 
 
 ## Contact me
