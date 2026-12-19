@@ -17,6 +17,8 @@
 
 - **Converter** - useful methods for converting different values.
 
+- **FPSCount** - a FPS counter.
+
 - **GraphicRaycasterWithLock** - using this script instead of the standard GraphicRaycaster component on World Space type Canvases allows you to disable unnecessary mouse processing if it's disabled in the game. This is especially useful in VR games, where interaction takes place through the rays of the controllers.
 
 - **LanguageText** - this script allows you to create a simple text translation system for other languages in your game.
@@ -34,10 +36,6 @@
 - **StringTimer** - converter from integer format to "string time" format (you can use this methods for timers or clocks in your game).
 
 - **VRCameraOffsetFix** - this script allows you to quickly solve the problem with the incorrect VR camera offset in the game build (this problem was noticed on Oculus Quest 2 due to incorrect settings of the play zone) (for VR games).
-
-
-## Examples list
-- **FPSCount** - a FPS counter.
 
 
 ## Contact me
