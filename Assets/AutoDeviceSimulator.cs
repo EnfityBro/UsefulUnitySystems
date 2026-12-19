@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Inputs.Simulation;
 
 namespace Enfity.UsefulUnitySystems
 {
@@ -12,7 +13,7 @@ namespace Enfity.UsefulUnitySystems
     public class AutoDeviceSimulator : MonoBehaviour
     {
         #if UNITY_EDITOR
-        [SerializeField] private GameObject deviceSimulator;
+        [SerializeField] private XRDeviceSimulator deviceSimulator;
         private static bool isInitialized;
 
         private void Awake()
@@ -20,7 +21,7 @@ namespace Enfity.UsefulUnitySystems
             if (!isInitialized)
             {
                 isInitialized = true;
-                DontDestroyOnLoad(Instantiate(deviceSimulator));
+                DontDestroyOnLoad(Instantiate(deviceSimulator.gameObject));
             }
         }
         #endif
