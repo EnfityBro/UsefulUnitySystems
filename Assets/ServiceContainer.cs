@@ -9,7 +9,12 @@ namespace Enfity.UsefulUnitySystems
     /// </summary>
     public sealed class ServiceContainer
     {
-        private readonly Dictionary<Type, object> services = new Dictionary<Type, object>();
+        private readonly Dictionary<Type, object> services;
+
+        public ServiceContainer()
+        {
+            services = new Dictionary<Type, object>();
+        }
 
         /// <summary>
         /// Registers the game service.
@@ -61,6 +66,6 @@ namespace Enfity.UsefulUnitySystems
 /*
 
 How to use:
-1. Just copy this script into your project and call necessary methods.
+1. Just create an instance and call necessary methods.
 
 */
