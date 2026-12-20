@@ -35,8 +35,6 @@
 
 - **StringTimer** - converter from integer format to "string time" format (you can use this methods for timers or clocks in your game).
 
-- **VRCameraOffsetFix** - this script allows you to quickly solve the problem with the incorrect VR camera offset in the game build (this problem was noticed on Oculus Quest 2 due to incorrect settings of the play zone) (for VR games).
-
 
 ## Contact me
 - [Telegram Channel](https://telegram.me/enfity_games) 
