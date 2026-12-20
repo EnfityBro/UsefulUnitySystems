@@ -2,38 +2,38 @@
 
 
 > [!NOTE]
-> - This is a repository with useful assets and code examples for Unity, written and frequently used by me. 
+> - This is a repository with useful code assets for Unity. 
 > - I admit the possibility of improving the written code and changing my mechanics for your needs. 
 
 
 ## Assets list
-- **AndroidFeatures** - useful features for Android games.
+- [ARRaycastAimController](https://github.com/EnfityBro/UsefulUnitySystems/blob/main/Assets/ARRaycastAimController.cs) - this script allows you to control the game object attached to the scanned AR plane by the movements of the device (for AR games only). Requires AR Foundation, Google ARCore XR Plugin, OpenXR Plugin and XR Interaction Toolkit packages. 
 
-- **ARRaycastAimController** - this script allows you to control the game object attached to the scanned AR plane through the movements of the device (for AR games only).
+- [AndroidFeatures](https://github.com/EnfityBro/UsefulUnitySystems/blob/main/Assets/AndroidFeatures.cs) - class with methods that use useful Android features. 
 
-- **AutoDeviceSimulator** - this script automatically creates a XR Device Simulator object on your game scene only in Unity editor mode (for AR/MR/VR games).
+- [AutoDeviceSimulator](https://github.com/EnfityBro/UsefulUnitySystems/blob/main/Assets/AutoDeviceSimulator.cs) - this script automatically creates a XR Device Simulator object on the game scene only in Unity editor mode (for AR/MR/VR games). Requires XR Interaction Toolkit package with installed XR Device Simulator. 
 
-- **ControllerVibration** - this script allows you to use the controller vibration in the game (also for VR controllers).
+- [ControllerVibration](https://github.com/EnfityBro/UsefulUnitySystems/blob/main/Assets/ControllerVibration.cs) - this script allows you to use the VR controller vibration in the game. Requires XR Interaction Toolkit package. 
 
-- **Converter** - useful methods for converting different values.
+- [Converter](https://github.com/EnfityBro/UsefulUnitySystems/blob/main/Assets/Converter.cs) - class with useful methods for converting different values. 
 
-- **FPSCount** - a FPS counter.
+- [FPSCounter](https://github.com/EnfityBro/UsefulUnitySystems/blob/main/Assets/FPSCounter.cs) - FPS counter class. 
 
-- **GraphicRaycasterWithLock** - using this script instead of the standard GraphicRaycaster component on World Space type Canvases allows you to disable unnecessary mouse processing if it's disabled in the game. This is especially useful in VR games, where interaction takes place through the rays of the controllers.
+- [GraphicRaycasterWithLock](https://github.com/EnfityBro/UsefulUnitySystems/blob/main/Assets/GraphicRaycasterWithLock.cs) - using this script instead of the standard GraphicRaycaster component on World Space type Canvases allows you to disable unnecessary mouse processing if it's disabled in the game. This is especially useful in VR games, where interaction takes place through the rays of the controllers. 
 
-- **LanguageText** - this script allows you to create a simple text translation system for other languages in your game.
+- [LanguageText](https://github.com/EnfityBro/UsefulUnitySystems/blob/main/Assets/LanguageText.cs) - this script allows you to create a simple text translation system for other languages. 
 
-- **ListExtensions** - this class provides extension methods for lists, including shuffling.
+- [ListExtensions](https://github.com/EnfityBro/UsefulUnitySystems/blob/main/Assets/ListExtensions.cs) - this class provides extension methods for lists. 
 
-- **ObjectPool** - a class for managing an objects pool. Supports working with component classes only.
+- [ObjectPool](https://github.com/EnfityBro/UsefulUnitySystems/blob/main/Assets/ObjectPool.cs) - class for managing an objects pool. Supports working with component classes only. 
 
-- **RandomValue** - containes TryGetUnique method which tries to minimize duplication of a random int value from the range [minValue, maxValue).
+- [RandomValue](https://github.com/EnfityBro/UsefulUnitySystems/blob/main/Assets/RandomValue.cs) - containes method which tries to minimize duplication of a random int value. 
 
-- **ServiceContainer** - the service container that provides access to work with game services. Addition to the DI architecture of the project.
+- [ServiceContainer](https://github.com/EnfityBro/UsefulUnitySystems/blob/main/Assets/ServiceContainer.cs) - the service container that provides access to work with game services. 
 
-- **SmoothMovementWithRotation** - this script allows you to create a flying game object from one point to another (the original game object also performs a smooth rotation to the target point).
+- [SmoothMovementWithRotation](https://github.com/EnfityBro/UsefulUnitySystems/blob/main/Assets/SmoothMovementWithRotation.cs) - this script allows you to create a flying game object from one point to another. The original game object also performs a smooth rotation to the target point. 
 
-- **StringTimer** - converter from integer format to "string time" format (you can use this methods for timers or clocks in your game).
+- [StringTimer](https://github.com/EnfityBro/UsefulUnitySystems/blob/main/Assets/StringTimer.cs) - converter from integer format to string time format. 
 
 
 ## Contact me
