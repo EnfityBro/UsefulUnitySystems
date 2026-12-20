@@ -10,79 +10,16 @@ namespace Enfity.UsefulUnitySystems
         /// </summary>
         public static string ElectronicFormat(int time)
         {
-            string displayedTime = "";
+            if (time < 0)
+                time = 0;
 
-            if (time < 60)
-            {
-                if (time < 10)
-                    displayedTime = $"00:0{time}";
-                else
-                    displayedTime = $"00:{time}";
-            }
-            else if ((time >= 60) && (time < 3600))
-            {
-                if ((int)(time / 60.0) < 10)
-                {
-                    if (time % 60 < 10)
-                        displayedTime = $"0{(int)(time / 60)}:0{time % 60}";
-                    else
-                        displayedTime = $"0{(int)(time / 60)}:{time % 60}";
-                }
-                else
-                {
-                    if (time % 60 < 10)
-                        displayedTime = $"{(int)(time / 60)}:0{time % 60}";
-                    else
-                        displayedTime = $"{(int)(time / 60)}:{time % 60}";
-                }
-            }
-            else if (time >= 3600)
-            {
-                int hour = 0;
+            int hours = time / 3600;
+            int minutes = (time % 3600) / 60;
+            int seconds = time % 60;
 
-                if (time / 3600 > 1)
-                {
-                    hour = ((int)time / 3600) - 1;
-                    time -= (3600 * hour);
-                }
-
-                if (hour + 1 < 10)
-                {
-                    if ((int)((time - 3600) / 60) < 10)
-                    {
-                        if (time % 60 < 10)
-                            displayedTime = $"0{hour + 1}:0{(int)((time - 3600) / 60)}:0{time % 60}";
-                        else
-                            displayedTime = $"0{hour + 1}:0{(int)((time - 3600) / 60)}:{time % 60}";
-                    }
-                    else
-                    {
-                        if (time % 60 < 10)
-                            displayedTime = $"0{hour + 1}:{(int)((time - 3600) / 60)}:0{time % 60}";
-                        else
-                            displayedTime = $"0{hour + 1}:{(int)((time - 3600) / 60)}:{time % 60}";
-                    }
-                }
-                else
-                {
-                    if ((int)((time - 3600) / 60) < 10)
-                    {
-                        if (time % 60 < 10)
-                            displayedTime = $"{hour + 1}:0{(int)((time - 3600) / 60)}:0{time % 60}";
-                        else
-                            displayedTime = $"{hour + 1}:0{(int)((time - 3600) / 60)}:{time % 60}";
-                    }
-                    else
-                    {
-                        if (time % 60 < 10)
-                            displayedTime = $"{hour + 1}:{(int)((time - 3600) / 60)}:0{time % 60}";
-                        else
-                            displayedTime = $"{hour + 1}:{(int)((time - 3600) / 60)}:{time % 60}";
-                    }
-                }
-            }
-
-            return displayedTime;
+            return hours > 0
+                ? $"{hours:00}:{minutes:00}:{seconds:00}"
+                : $"{minutes:00}:{seconds:00}";
         }
 
         /// <summary>
@@ -98,46 +35,25 @@ namespace Enfity.UsefulUnitySystems
         /// </summary>
         public static string TextFormat(int time)
         {
-            string displayedTime = "";
+            if (time < 0)
+                time = 0;
 
-            if (time < 60)
-            {
-                displayedTime = $"{time}s";
-            }
-            else if ((time >= 60) && (time < 3600))
-            {
-                if (time % 60 == 0)
-                    displayedTime = $"{(int)(time / 60)}m";
-                else
-                    displayedTime = $"{(int)(time / 60)}m {time % 60}s";
-            }
-            else if (time >= 3600)
-            {
-                int hour = 0;
+            int hours = time / 3600;
+            int minutes = (time % 3600) / 60;
+            int seconds = time % 60;
 
-                if (time / 3600 > 1)
-                {
-                    hour = ((int)time / 3600) - 1;
-                    time -= (3600 * hour);
-                }
-
-                if ((int)((time - 3600) / 60) == 0)
-                {
-                    if (time % 60 == 0)
-                        displayedTime = $"{hour + 1}h";
-                    else
-                        displayedTime = $"{hour + 1}h {time % 60}s";
-                }
-                else
-                {
-                    if (time % 60 == 0)
-                        displayedTime = $"{hour + 1}h {(int)((time - 3600) / 60)}m";
-                    else
-                        displayedTime = $"{hour + 1}h {(int)((time - 3600) / 60)}m {time % 60}s";
-                }
+            if (hours > 0)
+            {
+                return minutes > 0 && seconds > 0 ? $"{hours}h {minutes}m {seconds}s"
+                     : minutes > 0 ? $"{hours}h {minutes}m"
+                     : seconds > 0 ? $"{hours}h {seconds}s"
+                     : $"{hours}h";
             }
 
-            return displayedTime;
+            if (minutes > 0)
+                return seconds > 0 ? $"{minutes}m {seconds}s" : $"{minutes}m";
+
+            return $"{seconds}s";
         }
 
         /// <summary>
