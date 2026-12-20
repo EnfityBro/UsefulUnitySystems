@@ -1,5 +1,8 @@
 namespace Enfity.UsefulUnitySystems
 {
+    /// <summary>
+    /// Converter from integer format to string time format.
+    /// </summary>
     public static class StringTimer
     {
         /// <summary>
@@ -152,10 +155,6 @@ namespace Enfity.UsefulUnitySystems
 /*
 
 How to use:
-1. Just copy this code into your project and call necessary methods.
-
-
-Comment:
-- You can use this method for timers or clocks in your game.
+1. Just call necessary methods.
 
 */
