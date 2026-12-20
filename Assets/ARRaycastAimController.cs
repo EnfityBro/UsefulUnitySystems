@@ -6,7 +6,7 @@ using UnityEngine.XR.ARSubsystems;
 namespace Enfity.UsefulUnitySystems
 {
     /// <summary>
-    /// This script allows to control the game object attached<br/>
+    /// This script allows you to control the game object attached<br/>
     /// to the scanned plane by the movements of the device.
     /// </summary>
     /// <remarks>

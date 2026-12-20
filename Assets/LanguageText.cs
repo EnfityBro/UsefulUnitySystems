@@ -5,7 +5,7 @@ using TMPro;
 namespace Enfity.UsefulUnitySystems
 {
     /// <summary>
-    /// This script allows to create a simple text translation system for other languages.
+    /// This script allows you to create a simple text translation system for other languages.
     /// </summary>
     [RequireComponent(typeof(TextMeshProUGUI))]
     public class LanguageText : MonoBehaviour

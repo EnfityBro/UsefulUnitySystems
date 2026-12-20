@@ -6,7 +6,7 @@ using UnityEngine.XR;
 namespace Enfity.UsefulUnitySystems
 {
     /// <summary>
-    /// This script allows to use the VR controller vibration in the game.
+    /// This script allows you to use the VR controller vibration in the game.
     /// </summary>
     /// <remarks>
     /// Requires XR Interaction Toolkit package.

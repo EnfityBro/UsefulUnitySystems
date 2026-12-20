@@ -7,7 +7,7 @@ namespace Enfity.UsefulUnitySystems
 {
     /// <summary>
     /// Using this script instead of the standard GraphicRaycaster component<br/>
-    /// on World Space type Canvases allows to disable unnecessary mouse processing if it's disabled in the game.
+    /// on World Space type Canvases allows you to disable unnecessary mouse processing if it's disabled in the game.
     /// </summary>
     /// <remarks>
     /// This is especially useful in VR games, where interaction takes place through the rays of the controllers.
